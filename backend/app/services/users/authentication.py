@@ -1,8 +1,8 @@
 from sqlalchemy.orm import Session
 
 from app.core.security import verify_password
-from app.db.repositories.user import UserRepository
 from app.db.models.user import User
+from app.db.repositories.user import UserRepository
 
 
 class InvalidCredentialsError(Exception):

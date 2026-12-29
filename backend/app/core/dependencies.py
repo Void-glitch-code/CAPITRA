@@ -1,4 +1,3 @@
-
 from uuid import UUID
 
 import jwt
@@ -7,9 +6,8 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
-from app.db.session import get_db
 from app.db.models.user import User
-
+from app.db.session import get_db
 
 bearer_scheme = HTTPBearer(auto_error=False)
 

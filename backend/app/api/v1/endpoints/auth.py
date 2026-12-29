@@ -1,23 +1,20 @@
-
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
+from app.core.dependencies import get_current_user
+from app.core.security import create_access_token
+from app.db.models.user import User
 from app.db.session import get_db
-from app.schemas.user import UserCreate, UserResponse
 from app.schemas.auth import LoginRequest, TokenResponse
-
-from app.services.users.registration import (
-    DuplicateEmailError,
-    register_user,
-)
+from app.schemas.user import UserCreate, UserResponse
 from app.services.users.authentication import (
     InvalidCredentialsError,
     authenticate_user,
 )
-from app.core.security import create_access_token
-from app.core.dependencies import get_current_user
-from app.db.models.user import User
-
+from app.services.users.registration import (
+    DuplicateEmailError,
+    register_user,
+)
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
@@ -64,9 +61,7 @@ def login(
             password=payload.password,
         )
 
-        access_token = create_access_token(
-            subject=str(user.id)
-        )
+        access_token = create_access_token(subject=str(user.id))
 
         return TokenResponse(
             access_token=access_token,
@@ -79,6 +74,7 @@ def login(
             detail="Invalid email or password",
             headers={"WWW-Authenticate": "Bearer"},
         ) from exc
+
 
 @router.get(
     "/me",

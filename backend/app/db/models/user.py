@@ -1,9 +1,7 @@
-
 from uuid import UUID, uuid4
 
-from sqlalchemy import Boolean, DateTime, String, UniqueConstraint, func
+from sqlalchemy import Boolean, DateTime, String, UniqueConstraint, Uuid, func
 from sqlalchemy.orm import Mapped, mapped_column
-from sqlalchemy import Uuid
 
 from app.db.base import Base
 
@@ -11,9 +9,7 @@ from app.db.base import Base
 class User(Base):
     __tablename__ = "users"
 
-    __table_args__ = (
-        UniqueConstraint("email", name="uq_users_email"),
-    )
+    __table_args__ = (UniqueConstraint("email", name="uq_users_email"),)
 
     id: Mapped[UUID] = mapped_column(
         Uuid(as_uuid=True),

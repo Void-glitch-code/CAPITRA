@@ -1,10 +1,9 @@
-
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.security import hash_password
-from app.db.repositories.user import UserRepository
 from app.db.models.user import User
+from app.db.repositories.user import UserRepository
 
 
 class DuplicateEmailError(Exception):
@@ -54,9 +53,7 @@ def register_user(
         )
 
         if constraint_name == "uq_users_email":
-            raise DuplicateEmailError(
-                "Email already registered"
-            ) from exc
+            raise DuplicateEmailError("Email already registered") from exc
 
         raise
 

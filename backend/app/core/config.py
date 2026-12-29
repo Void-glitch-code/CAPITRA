@@ -1,4 +1,3 @@
-
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -10,9 +9,7 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 30
 
-    database_url: str = (
-        "postgresql+psycopg://capitra:capitra_dev_password@localhost:5433/capitra"
-    )
+    database_url: str = "postgresql+psycopg://capitra:capitra_dev_password@localhost:5433/capitra"
 
     log_level: str = "INFO"
 

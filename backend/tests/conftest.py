@@ -1,4 +1,3 @@
-
 import os
 from pathlib import Path
 
@@ -16,10 +15,10 @@ for key, value in test_config.items():
         os.environ[key] = value
 
 from app.core.config import settings
+from app.db import models  # noqa: F401
 from app.db.base import Base
 from app.db.session import get_db
 from app.main import app
-from app.db import models  # noqa: F401
 
 
 @pytest.fixture(scope="session")
