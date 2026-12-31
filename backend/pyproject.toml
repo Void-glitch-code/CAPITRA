@@ -25,6 +25,8 @@ dependencies = [
     # Authentication and security
     "pwdlib[argon2]>=0.2,<1.0",
     "PyJWT>=2.10,<3.0",
+    # Documentation processing
+    "PyMuPDF>=1.26,<2.0",
 ]
 
 [project.optional-dependencies]

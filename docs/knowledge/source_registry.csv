@@ -1,0 +1,6 @@
+document_id,title,source,source_url,domain,status,last_verified
+DOC-001,Financial Education Booklet,SEBI,URL,financial_foundations,pending,
+DOC-002,FAME Booklet,RBI,URL,financial_foundations,pending,
+DOC-003,Investor Education Basic,NISM,URL,investment_foundations,pending,
+DOC-004,Securities Market Booklet,NISM,URL,financial_markets,pending,
+DOC-005,Introduction to Mutual Funds,AMFI,URL,investment_foundations,pending,
